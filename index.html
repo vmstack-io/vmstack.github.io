@@ -3,212 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="VMStack by BlueSense — self-hosted VM portal. Developers spin up a Linux VM in 60 seconds on your own Proxmox hardware.">
-<title>VMStack — Cloud Lab Portal</title>
+<title>VMStack — Self-service VMs on Proxmox for classrooms &amp; labs</title>
+<meta name="description" content="VMStack is a self-hosted portal on Proxmox VE: students register, a teacher approves, and each student launches their own lab VM from a template. Free for single-node setups.">
+<meta property="og:title" content="VMStack — Self-service VMs on Proxmox for classrooms & labs">
+<meta property="og:description" content="Students register, a teacher approves, and every student launches their own lab VM. Self-hosted on your Proxmox. Free for single-node setups.">
+<meta property="og:url" content="https://vmstack.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230F172A'/%3E%3Crect x='96' y='106' width='320' height='80' rx='18' fill='%232563EB'/%3E%3Ccircle cx='154' cy='146' r='18' fill='%234ADE80'/%3E%3Crect x='96' y='216' width='320' height='80' rx='18' fill='%23475569'/%3E%3Crect x='96' y='326' width='320' height='80' rx='18' fill='%23475569'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --blue: #1a5fb4;
-  --blue-dark: #0d3d7a;
-  --blue-light: #e8f0fd;
-  --ink: #111827;
-  --ink-2: #374151;
-  --ink-3: #6b7280;
-  --ink-4: #9ca3af;
-  --surface: #ffffff;
-  --surface-2: #f9fafb;
-  --surface-3: #f3f4f6;
-  --border: #e5e7eb;
-  --green: #16a34a;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --mono: 'DM Mono', monospace;
-  --sans: 'DM Sans', sans-serif;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--sans); color: var(--ink); background: var(--surface); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  :root{
+    --bg:#0B1220; --bg2:#0F172A; --card:#131D33; --line:#1E2A44;
+    --text:#E2E8F0; --muted:#94A3B8; --dim:#64748B;
+    --blue:#2563EB; --blue2:#3B82F6; --light:#93C5FD; --green:#4ADE80;
+    --radius:14px; --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--light);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
 
-/* NAV */
-.nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 2rem; }
-.nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.nav-dot { width: 28px; height: 28px; border-radius: 7px; background: var(--blue); display: flex; align-items: center; justify-content: center; }
-.nav-dot svg { width: 14px; height: 14px; fill: white; }
-.nav-brand-name { font-weight: 600; font-size: .95rem; }
-.nav-brand-sub { font-size: .75rem; color: var(--ink-3); }
-.nav-links { display: flex; align-items: center; gap: 2rem; }
-.nav-links a { text-decoration: none; font-size: .88rem; color: var(--ink-2); transition: color .15s; }
-.nav-links a:hover { color: var(--blue); }
-.nav-cta { background: var(--blue) !important; color: white !important; padding: 8px 20px; border-radius: var(--radius-sm); font-weight: 500; }
-.nav-cta:hover { background: var(--blue-dark) !important; }
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;font-size:18px}
+  .brand:hover{text-decoration:none}
+  .brand svg{width:30px;height:30px}
+  .brand small{color:var(--dim);font-weight:500;font-size:13px}
+  .links{display:flex;gap:26px;align-items:center;font-size:15px}
+  .links a{color:var(--muted)}
+  .links a:hover{color:var(--text);text-decoration:none}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;transition:.15s}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue2)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--dim)}
+  .links .btn{color:#fff;padding:8px 16px}
 
-/* HERO */
-.hero { background: var(--ink); padding: 100px 2rem 80px; position: relative; overflow: hidden; }
-.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(26,95,180,.35) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(26,95,180,.15) 0%, transparent 60%); }
-.hero-grid { position: absolute; inset: 0; opacity: .04; background-image: linear-gradient(rgba(255,255,255,.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.8) 1px, transparent 1px); background-size: 48px 48px; }
-.hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
-.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.85); font-size: .78rem; font-weight: 500; padding: 5px 12px; border-radius: 20px; margin-bottom: 2rem; font-family: var(--mono); }
-.hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
-.hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 600; line-height: 1.1; color: white; letter-spacing: -.03em; max-width: 680px; margin-bottom: 1.5rem; }
-.hero h1 em { font-style: normal; color: #60a5fa; }
-.hero-sub { font-size: 1.05rem; color: rgba(255,255,255,.65); max-width: 520px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; }
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 4rem; }
-.btn-primary { background: var(--blue); color: white; padding: 12px 26px; border-radius: var(--radius-sm); font-weight: 500; font-size: .92rem; text-decoration: none; border: none; cursor: pointer; transition: background .15s, transform .1s; display: inline-block; font-family: var(--sans); }
-.btn-primary:hover { background: #1a52a0; transform: translateY(-1px); }
-.btn-ghost { background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); padding: 12px 26px; border-radius: var(--radius-sm); font-weight: 500; font-size: .92rem; text-decoration: none; border: 1px solid rgba(255,255,255,.15); transition: background .15s; display: inline-block; }
-.btn-ghost:hover { background: rgba(255,255,255,.14); }
-.hero-stats { display: flex; gap: 3rem; flex-wrap: wrap; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,.1); }
-.stat-val { font-size: 1.65rem; font-weight: 600; color: white; letter-spacing: -.02em; line-height: 1; }
-.stat-lbl { font-size: .76rem; color: rgba(255,255,255,.5); margin-top: 4px; font-weight: 300; }
+  /* hero */
+  .hero{padding:96px 0 72px;text-align:center;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(37,99,235,.22),transparent 70%)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--light);background:rgba(37,99,235,.12);border:1px solid rgba(59,130,246,.3);padding:6px 14px;border-radius:99px;margin-bottom:26px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  h1{font-size:clamp(36px,6vw,60px);line-height:1.08;letter-spacing:-.03em;font-weight:700;max-width:820px;margin:0 auto 22px}
+  h1 em{font-style:normal;color:var(--light)}
+  .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:640px;margin:0 auto 36px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:760px;margin:64px auto 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px}
+  .stat b{display:block;font-size:30px;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:14px}
 
-/* TRUST BAR */
-.trust-bar { background: var(--surface-2); border-bottom: 1px solid var(--border); padding: .85rem 2rem; }
-.trust-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
-.trust-item { display: flex; align-items: center; gap: 7px; font-size: .82rem; color: var(--ink-3); }
-.trust-item svg { width: 13px; height: 13px; stroke: var(--green); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  section{padding:88px 0}
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px;text-align:center}
+  .sub{color:var(--muted);text-align:center;max-width:620px;margin:0 auto 52px;font-size:17px}
 
-/* SECTIONS */
-.section { padding: 88px 2rem; }
-.section-alt { background: var(--surface-2); }
-.container { max-width: 1100px; margin: 0 auto; }
-.eyebrow { font-family: var(--mono); font-size: .72rem; color: var(--blue); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .75rem; font-weight: 500; }
-.section-title { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 1rem; }
-.section-sub { font-size: .95rem; color: var(--ink-3); max-width: 520px; line-height: 1.75; font-weight: 300; }
-.section-sub.center { margin: 0 auto; text-align: center; }
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);font-weight:700;margin-bottom:16px}
+  .step h3{font-size:19px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
 
-/* FEATURES */
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 3.5rem; }
-.feat { background: var(--surface); padding: 2rem 1.75rem; transition: background .2s; }
-.feat:hover { background: var(--blue-light); }
-.feat-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--blue-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
-.feat-icon svg { width: 20px; height: 20px; stroke: var(--blue); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.feat-title { font-size: .93rem; font-weight: 600; margin-bottom: .5rem; }
-.feat-desc { font-size: .83rem; color: var(--ink-3); line-height: 1.65; font-weight: 300; }
+  /* features */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feat{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  .feat .ic{font-size:22px;margin-bottom:12px}
+  .feat h3{font-size:17px;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:15px}
+  .pro-tag{font-size:11px;font-weight:700;letter-spacing:.05em;color:#0B1220;background:var(--light);padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:2px}
 
-/* HOW IT WORKS */
-.steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 3.5rem; position: relative; }
-.steps::before { content: ''; position: absolute; top: 20px; left: calc(12.5% + 20px); right: calc(12.5% + 20px); height: 1px; background: var(--border); }
-.step { text-align: center; padding: 0 1rem; position: relative; }
-.step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: white; font-size: .82rem; font-weight: 600; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; font-family: var(--mono); }
-.step-title { font-size: .92rem; font-weight: 600; margin-bottom: .4rem; }
-.step-desc { font-size: .82rem; color: var(--ink-3); line-height: 1.6; font-weight: 300; }
+  /* pricing */
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;margin:0 auto}
+  .plan{border:1px solid var(--line);border-radius:18px;padding:34px;background:var(--card);display:flex;flex-direction:column}
+  .plan.pro{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 20px 60px -20px rgba(37,99,235,.45)}
+  .plan h3{font-size:22px}
+  .price{font-size:36px;font-weight:700;letter-spacing:-.02em;margin:10px 0 2px}
+  .price small{font-size:15px;color:var(--muted);font-weight:500}
+  .plan .for{color:var(--muted);font-size:15px;margin-bottom:22px}
+  .plan ul{list-style:none;margin-bottom:28px;flex:1}
+  .plan li{padding:7px 0 7px 28px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
+  .plan li:last-child{border-bottom:0}
+  .plan li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:700}
+  .plan .btn{text-align:center}
+  .note{text-align:center;color:var(--dim);font-size:14px;margin-top:26px}
 
-/* USE CASES */
-.cases-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin-top: 3rem; }
-.case-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; transition: border-color .2s, transform .2s; }
-.case-card:hover { border-color: var(--blue); transform: translateY(-2px); }
-.case-icon { font-size: 1.3rem; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--surface-3); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
-.case-title { font-size: .93rem; font-weight: 600; margin-bottom: .4rem; }
-.case-desc { font-size: .83rem; color: var(--ink-3); line-height: 1.65; font-weight: 300; }
+  /* get started */
+  pre{background:#060B16;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;overflow-x:auto;font-size:14px;line-height:1.7;color:#CBD5E1;max-width:820px;margin:0 auto}
+  pre .c{color:var(--dim)}
+  .center{text-align:center;margin-top:26px}
 
-/* DEMO */
-.demo-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 3rem; }
-.demo-video { aspect-ratio: 16/9; background: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; color: rgba(255,255,255,.35); position: relative; }
-.demo-video::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(26,95,180,.18) 0%, transparent 70%); }
-.play-btn { width: 64px; height: 64px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; cursor: pointer; transition: transform .2s; }
-.play-btn:hover { transform: scale(1.08); }
-.play-btn svg { width: 22px; height: 22px; fill: white; margin-left: 3px; }
-.demo-video span { font-size: .82rem; position: relative; z-index: 1; }
-.demo-footer { padding: 1.25rem 1.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--border); }
-.demo-footer p { font-size: .88rem; color: var(--ink-3); }
-.demo-footer a { color: var(--blue); text-decoration: none; font-weight: 500; font-size: .88rem; }
+  /* contact */
+  .contact{text-align:center}
+  .contact .mail{font-size:22px;font-weight:600}
 
-/* PRICING */
-.pricing-card { max-width: 500px; margin: 3rem auto 0; border: 2px solid var(--blue); border-radius: var(--radius); overflow: hidden; }
-.pricing-head { background: var(--blue); padding: 2rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.pricing-badge-pill { background: rgba(255,255,255,.2); color: white; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; font-family: var(--mono); align-self: flex-start; }
-.pricing-price { font-size: 2.8rem; font-weight: 600; line-height: 1; letter-spacing: -.03em; color: white; }
-.pricing-period { font-size: .82rem; color: rgba(255,255,255,.7); margin-top: 4px; }
-.pricing-body { padding: 1.75rem; background: var(--surface); }
-.pricing-note { font-size: .75rem; color: var(--ink-4); margin-bottom: 1.5rem; font-family: var(--mono); }
-.pricing-list { list-style: none; margin-bottom: 1.75rem; }
-.pricing-list li { display: flex; align-items: center; gap: 10px; font-size: .87rem; padding: .55rem 0; border-bottom: 1px solid var(--surface-3); color: var(--ink-2); }
-.pricing-list li:last-child { border-bottom: none; }
-.chk { width: 18px; height: 18px; border-radius: 50%; background: #dcfce7; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-.chk svg { width: 10px; height: 10px; stroke: var(--green); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.btn-block { width: 100%; background: var(--blue); color: white; padding: 13px; border-radius: var(--radius-sm); font-weight: 500; font-size: .93rem; text-decoration: none; border: none; cursor: pointer; transition: background .15s; display: block; text-align: center; font-family: var(--sans); }
-.btn-block:hover { background: var(--blue-dark); }
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
 
-/* FORM */
-.form-card { max-width: 640px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem; }
-.form-lbl { font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-4); margin-bottom: 1rem; margin-top: 1.5rem; display: block; }
-.form-lbl:first-child { margin-top: 0; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.field { margin-bottom: .9rem; }
-.field label { display: block; font-size: .78rem; font-weight: 500; color: var(--ink-2); margin-bottom: 4px; }
-.field input, .field select, .field textarea { width: 100%; font-family: var(--sans); font-size: .87rem; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 12px; outline: none; transition: border-color .15s; appearance: none; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,95,180,.1); }
-.field textarea { resize: vertical; min-height: 84px; line-height: 1.6; }
-.field-hint { font-size: .73rem; color: var(--ink-4); margin-top: 3px; }
-.divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
-.checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 1.25rem; }
-.checkbox-row input { width: 15px; height: 15px; margin-top: 2px; flex-shrink: 0; accent-color: var(--blue); }
-.checkbox-row label { font-size: .78rem; color: var(--ink-3); line-height: 1.55; cursor: pointer; }
-.checkbox-row a { color: var(--blue); }
-.submit-btn { width: 100%; background: var(--blue); color: white; border: none; border-radius: var(--radius-sm); padding: 13px; font-size: .93rem; font-weight: 500; cursor: pointer; font-family: var(--sans); transition: background .15s; }
-.submit-btn:hover { background: var(--blue-dark); }
-.form-note { text-align: center; font-size: .73rem; color: var(--ink-4); margin-top: .9rem; line-height: 1.6; }
-.form-note a { color: var(--blue); }
-
-/* SUCCESS */
-.success-state { display: none; text-align: center; padding: 3rem 1rem; }
-.success-icon { width: 56px; height: 56px; border-radius: 50%; background: #dcfce7; margin: 0 auto 1.25rem; display: flex; align-items: center; justify-content: center; }
-.success-icon svg { width: 24px; height: 24px; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.success-title { font-size: 1.3rem; font-weight: 600; margin-bottom: .75rem; }
-.success-sub { font-size: .88rem; color: var(--ink-3); max-width: 380px; margin: 0 auto 1.75rem; line-height: 1.7; }
-.next-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; text-align: left; max-width: 400px; margin: 0 auto; }
-.next-box-lbl { font-family: var(--mono); font-size: .67rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-4); margin-bottom: .75rem; font-weight: 500; }
-.next-item { display: flex; gap: 10px; align-items: flex-start; font-size: .82rem; color: var(--ink-2); margin-bottom: .6rem; line-height: 1.5; }
-.next-item:last-child { margin-bottom: 0; }
-.next-n { width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: white; font-size: .67rem; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-family: var(--mono); }
-
-/* FOOTER */
-.footer { background: var(--ink); color: rgba(255,255,255,.4); padding: 2.5rem 2rem; font-size: .8rem; }
-.footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.footer a { color: rgba(255,255,255,.4); text-decoration: none; }
-.footer a:hover { color: rgba(255,255,255,.7); }
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  .features-grid { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr 1fr; }
-  .steps::before { display: none; }
-  .cases-grid { grid-template-columns: 1fr; }
-  .form-row { grid-template-columns: 1fr; }
-  .hero-stats { gap: 1.5rem; }
-  .pricing-head { flex-direction: column; }
-}
-
-/* ANIMATIONS */
-@keyframes fadeUp { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
-.hero-inner > * { animation: fadeUp .6s ease forwards; opacity: 0; }
-.hero-badge{animation-delay:.1s}.hero h1{animation-delay:.2s}.hero-sub{animation-delay:.3s}.hero-actions{animation-delay:.4s}.hero-stats{animation-delay:.5s}
+  @media (max-width:820px){
+    .links a:not(.btn){display:none}
+    .steps,.grid,.plans{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    section{padding:64px 0}
+    .hero{padding:64px 0 48px}
+  }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-inner">
-    <div class="hero-badge"><div class="hero-badge-dot"></div>VMStack · by BlueSense</div>
-    <h1>Your own cloud lab —<br><em>on your own hardware</em></h1>
-    <p class="hero-sub">Give every developer a personal Linux VM in under 60 seconds. Self-hosted on your Proxmox cluster — no cloud accounts, no cloud bills, no complexity.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary">Request a free demo</a>
-      <a href="#how-it-works" class="btn-ghost">See how it works →</a>
-    </div>
-    <div class="hero-stats">
-      <div><div class="stat-val">&lt; 60s</div><div class="stat-lbl">VM provisioning time</div></div>
-      <div><div class="stat-val">€</div><div class="stat-lbl">Per institution / year</div></div>
-      <div><div class="stat-val">0</div><div class="stat-lbl">Cloud dependencies</div></div>
-      <div><div class="stat-val">∞</div><div class="stat-lbl">Developers (hardware-bound)</div></div>
-    </div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="VMStack home">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="110" fill="#0F172A" stroke="#1E2A44" stroke-width="8"/><rect x="96" y="106" width="320" height="80" rx="18" fill="#2563EB"/><circle cx="154" cy="146" r="18" fill="#4ADE80"/><rect x="258" y="138" width="113" height="17" rx="8.5" fill="#93C5FD"/><rect x="96" y="216" width="320" height="80" rx="18" fill="#475569"/><circle cx="154" cy="256" r="18" fill="#94A3B8"/><rect x="258" y="248" width="113" height="17" rx="8.5" fill="#64748B"/><rect x="96" y="326" width="320" height="80" rx="18" fill="#475569"/><circle cx="154" cy="366" r="18" fill="#94A3B8"/><rect x="258" y="358" width="113" height="17" rx="8.5" fill="#64748B"/></svg>
+      VMStack <small>by BlueSense</small>
+    </a>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://github.com/vmstack-io/vmstack">GitHub</a>
+      <a class="btn btn-primary" href="#get-started">Get started</a>
+    </nav>
   </div>
 </header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span>Free for single-node setups</div>
+      <h1>Self-service VMs on Proxmox for <em>classrooms &amp; labs</em></h1>
+      <p class="lead">Students register, a teacher approves, and every student launches their own lab VM from a template — on your own Proxmox hardware. No cloud accounts, no cloud bills.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#get-started">Try it free</a>
+        <a class="btn btn-ghost" href="#how">See how it works →</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>~60s</b><span>from click to running VM</span></div>
+        <div class="stat"><b>0</b><span>cloud dependencies</span></div>
+        <div class="stat"><b>100%</b><span>self-hosted on your Proxmox</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how" class="alt">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">No Proxmox accounts for students, no tickets for the IT team.</p>
+      <div class="steps">
+        <div class="step"><h3>Students register</h3><p>Each student signs up with their own email address on your VMStack portal.</p></div>
+        <div class="step"><h3>A teacher approves</h3><p>Only approved students can log in. You stay in control of who gets access.</p></div>
+        <div class="step"><h3>Students launch their VM</h3><p>They pick a template — Ubuntu, Windows 11 or your own — and get a running VM, cloned and configured with cloud-init.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for teaching labs</h2>
+      <p class="sub">Everything you need to give a class their own machines, and nothing you don't.</p>
+      <div class="grid">
+        <div class="feat"><div class="ic">🎓</div><h3>Self-registration with approval</h3><p>Students create their own account. A teacher approves it before they can log in.</p></div>
+        <div class="feat"><div class="ic">🧩</div><h3>Template-based VMs</h3><p>Clone from your own cloud-init templates. Linux and Windows 11 supported.</p></div>
+        <div class="feat"><div class="ic">⚖️</div><h3>Per-node limits</h3><p>Cap the number of VMs per node, so one class can't take down the whole cluster.</p></div>
+        <div class="feat"><div class="ic">💾</div><h3>Backup &amp; restore</h3><p>Back up and restore your VMStack configuration from the admin dashboard.</p></div>
+        <div class="feat"><div class="ic">🔐</div><h3>Multi-factor authentication</h3><p>Users can protect their account with MFA — and admins can enforce it for everyone. Included in Free.</p></div>
+        <div class="feat"><div class="ic">📜</div><h3>Audit logging <span class="pro-tag">PRO</span></h3><p>See who did what, and when — for accountability in shared labs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="alt">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="sub">Start free. Upgrade when your lab grows.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">€0</div>
+          <p class="for">For homelabs, testing and small classes.</p>
+          <ul>
+            <li>1 Proxmox node</li>
+            <li>Up to 3 users</li>
+            <li>Self-registration with approval</li>
+            <li>Template-based VMs</li>
+            <li>Backup &amp; restore</li>
+            <li>Multi-factor authentication (MFA)</li>
+            <li>Community support (GitHub Discussions)</li>
+          </ul>
+          <a class="btn btn-ghost" href="#get-started">Get started</a>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <div class="price">Coming soon</div>
+          <p class="for">For schools, training centres and growing labs.</p>
+          <ul>
+            <li>Multi-node Proxmox clusters</li>
+            <li>More than 3 users</li>
+            <li>Audit logging</li>
+            <li>Everything in Free</li>
+            <li>Annual license — pay online or by invoice</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:hello@vmstack.io?subject=VMStack%20Pro%20quote">Request a quote</a>
+        </div>
+      </div>
+      <p class="note">Schools can order with a purchase order and pay by invoice.</p>
+    </div>
+  </section>
+
+  <section id="get-started">
+    <div class="wrap">
+      <h2>Get started in 5 minutes</h2>
+      <p class="sub">You need an x86-64 Linux host with Docker, and Proxmox VE 8 or 9.</p>
+<pre><span class="c"># on your Docker host</span>
+sudo mkdir -p /opt/vmstack &amp;&amp; cd /opt/vmstack
+sudo curl -fsSLO https://raw.githubusercontent.com/vmstack-io/vmstack/main/docker-compose.yml
+sudo curl -fsSL -o .env https://raw.githubusercontent.com/vmstack-io/vmstack/main/.env.example
+sudo nano .env          <span class="c"># set your URL, secret and admin email</span>
+sudo docker compose up -d</pre>
+      <p class="center"><a class="btn btn-primary" href="https://github.com/vmstack-io/vmstack#readme">Full installation guide on GitHub →</a></p>
+    </div>
+  </section>
+
+  <section id="contact" class="alt contact">
+    <div class="wrap">
+      <h2>Questions? Want a demo?</h2>
+      <p class="sub">We're happy to show VMStack running in a real classroom lab.</p>
+      <a class="mail" href="mailto:hello@vmstack.io">hello@vmstack.io</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>VMStack is developed by BlueSense · Aalst, Belgium · BE 1018.932.342</div>
+    <div><a href="https://github.com/vmstack-io/vmstack">GitHub</a> · <a href="https://github.com/vmstack-io/vmstack/discussions">Community</a> · <a href="https://www.linkedin.com/company/vmstack">LinkedIn</a> · <a href="https://www.youtube.com/@VMStack-io">YouTube</a></div>
+  </div>
+</footer>
 
 </body>
 </html>

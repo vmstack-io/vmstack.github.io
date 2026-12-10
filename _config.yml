@@ -1,0 +1,29 @@
+title: VMStack
+tagline: Self-service VMs on Proxmox for classrooms & labs
+description: VMStack is a self-hosted portal on Proxmox VE. Students register, a teacher approves, and every student launches their own lab VM. Free for single-node setups.
+url: https://vmstack.io
+lang: en
+author: Yves Debeer
+logo: /assets/img/vmstack-icon-512.png
+social:
+  name: VMStack
+  links:
+    - https://www.linkedin.com/company/vmstack
+    - https://www.youtube.com/@VMStack-io
+    - https://github.com/vmstack-io
+
+permalink: /blog/:year/:month/:title/
+timezone: Europe/Brussels
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: blog/feed.xml
+
+exclude:
+  - README.md

@@ -2,55 +2,117 @@
 layout: default
 ---
 <main id="top">
+
   <div class="hero">
-    <div class="wrap">
-      <div class="eyebrow"><span class="dot"></span>Free for single-node setups</div>
-      <h1>Self-service VMs on Proxmox for <em>classrooms &amp; labs</em></h1>
-      <p class="lead">Students register, a teacher approves, and every student launches their own lab VM from a template — on your own Proxmox hardware. No cloud accounts, no cloud bills.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#get-started">Try it free</a>
-        <a class="btn btn-ghost" href="#how">See how it works →</a>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Every student their own lab VM. On your own Proxmox.</h1>
+        <p class="lead">VMStack is a self-service portal for Proxmox VE. Students and trainees register, a teacher or admin approves, and everyone launches their own VM from your templates — running in under a minute.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#get-started">Try it free</a>
+          <a class="btn btn-ghost" href="#how">Watch how it works</a>
+        </div>
+        <p class="facts">Free for 1 node &amp; 3 users · Docker · Proxmox VE 8 &amp; 9</p>
       </div>
-      <div class="stats">
-        <div class="stat"><b>~60s</b><span>from click to running VM</span></div>
-        <div class="stat"><b>0</b><span>cloud dependencies</span></div>
-        <div class="stat"><b>100%</b><span>self-hosted on your Proxmox</span></div>
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="/assets/img/screens/student-portal.jpg" width="1180" height="450" alt="The VMStack student portal showing a running Ubuntu VM with its IP address">
       </div>
     </div>
   </div>
 
-  <section id="how" class="alt">
+
+  <section id="who">
     <div class="wrap">
+      <h2>Who it's for</h2>
+      <p class="sub">Anyone who needs to hand out lab machines to a group of people — safely, and without doing it by hand.</p>
+      <div class="who">
+        <div><h3>Schools &amp; universities</h3><p>A VM for every student, for every course.</p></div>
+        <div><h3>Training centres &amp; bootcamps</h3><p>Labs ready when the course starts, gone when it ends.</p></div>
+        <div><h3>CTFs &amp; workshops</h3><p>Dozens of participants up and running in minutes.</p></div>
+        <div><h3>IT teams</h3><p>Self-service test machines, without tickets.</p></div>
+        <div><h3>Homelabs</h3><p>Your own cluster, neatly managed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="alt">
+    <div class="wrap center">
       <h2>How it works</h2>
-      <p class="sub">No Proxmox accounts for students, no tickets for the IT team.</p>
-      <div class="steps">
-        <div class="step"><h3>Students register</h3><p>Each student signs up with their own email address on your VMStack portal.</p></div>
-        <div class="step"><h3>A teacher approves</h3><p>Only approved students can log in. You stay in control of who gets access.</p></div>
-        <div class="step"><h3>Students launch their VM</h3><p>They pick a template — Ubuntu, Windows 11 or your own — and get a running VM, cloned and configured with cloud-init.</p></div>
+      <p class="sub">No Proxmox accounts for users. No tickets for the IT team.</p>
+      <div class="video">
+        <video src="/assets/video/how-it-works.mp4" poster="/assets/video/how-it-works-poster.jpg" width="1280" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Animation: a student registers, a teacher approves, and the student deploys a VM"></video>
+      </div>
+      <div class="steps" style="text-align:left">
+        <div class="step"><h3>Users register</h3><p>With their own email address, which they confirm through a link.</p></div>
+        <div class="step"><h3>A teacher or admin approves</h3><p>Only approved users can log in. You decide who gets access.</p></div>
+        <div class="step"><h3>They deploy a VM</h3><p>They pick a template and get a running VM with its own IP address.</p></div>
       </div>
     </div>
   </section>
 
   <section id="features">
     <div class="wrap">
-      <h2>Built for teaching labs</h2>
-      <p class="sub">Everything you need to give a class their own machines, and nothing you don't.</p>
-      <div class="grid">
-        <div class="feat"><div class="ic">🎓</div><h3>Self-registration with approval</h3><p>Students create their own account. A teacher approves it before they can log in.</p></div>
-        <div class="feat"><div class="ic">🧩</div><h3>Template-based VMs</h3><p>Clone from your own cloud-init templates. Linux and Windows 11 supported.</p></div>
-        <div class="feat"><div class="ic">⚖️</div><h3>Per-node limits</h3><p>Cap the number of VMs per node, so one class can't take down the whole cluster.</p></div>
-        <div class="feat"><div class="ic">💾</div><h3>Backup &amp; restore</h3><p>Back up and restore your VMStack configuration from the admin dashboard.</p></div>
-        <div class="feat"><div class="ic">🔐</div><h3>Multi-factor authentication</h3><p>Users can protect their account with MFA — and admins can enforce it for everyone. Included in Free.</p></div>
-        <div class="feat"><div class="ic">📜</div><h3>Audit logging <span class="pro-tag">PRO</span></h3><p>See who did what, and when — for accountability in shared labs.</p></div>
+      <div class="row">
+        <div class="text">
+          <h3>You stay in control of who gets in</h3>
+          <p>Self-registration saves you from creating accounts by hand — without opening the door to everyone.</p>
+          <ul>
+            <li>Email confirmation before an account counts</li>
+            <li>Approval by a teacher or admin before the first login</li>
+            <li>A VM quota per user</li>
+          </ul>
+        </div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/screens/approve.jpg" width="1180" height="740" alt="Admin view with a student account waiting for approval"></div>
+      </div>
+
+      <div class="row flip">
+        <div class="text">
+          <h3>Your templates, cloned in seconds</h3>
+          <p>Users choose from the templates you publish. VMStack clones them on Proxmox and sets them up with cloud-init.</p>
+          <ul>
+            <li>Linux and Windows 11 templates</li>
+            <li>CPU, memory and disk defined per template</li>
+            <li>VM limits per Proxmox node</li>
+          </ul>
+        </div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/screens/templates.jpg" width="1180" height="740" alt="Template management with Kali Linux, RHEL, Ubuntu and Windows 11 templates"></div>
+      </div>
+
+      <div class="row">
+        <div class="text">
+          <h3>Security is not an extra</h3>
+          <p>VMStack is built by a cybersecurity instructor, so the basics are included in every edition.</p>
+          <ul>
+            <li>Multi-factor authentication, also in Free</li>
+            <li>Admins can enforce MFA for every user</li>
+            <li>Audit logging <span class="tag">Pro</span></li>
+          </ul>
+        </div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/screens/security.jpg" width="1180" height="740" alt="Security settings with administrator MFA and an option to enforce MFA for all users"></div>
+      </div>
+
+      <div class="more">
+        <div><h4>Backup &amp; restore</h4><p>From the admin dashboard.</p></div>
+        <div><h4>Runs on Docker</h4><p>Next to your existing Proxmox, no changes to your cluster.</p></div>
+        <div><h4>SSH-key access</h4><p>Every user deploys with their own public key.</p></div>
+        <div><h4>Self-hosted</h4><p>No cloud accounts, no user data leaving your network.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="pricing" class="alt">
-    <div class="wrap">
-      <h2>Simple pricing</h2>
+  <section class="alt">
+    <div class="wrap note-maker">
+      <blockquote>“I built VMStack for my own cybersecurity classes: every student needs machines to break and fix, and I was tired of creating them by hand. My students use it every week.”</blockquote>
+      <cite>— Yves Debeer, creator of VMStack</cite>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap center">
+      <h2>Pricing</h2>
       <p class="sub">Start free. Upgrade when your lab grows.</p>
-      <div class="plans">
+      <div class="plans" style="text-align:left">
         <div class="plan">
           <h3>Free</h3>
           <div class="price">€0</div>
@@ -62,7 +124,7 @@ layout: default
             <li>Template-based VMs</li>
             <li>Backup &amp; restore</li>
             <li>Multi-factor authentication (MFA)</li>
-            <li>Community support (GitHub Discussions)</li>
+            <li>Community support</li>
           </ul>
           <a class="btn btn-ghost" href="#get-started">Get started</a>
         </div>
@@ -84,23 +146,22 @@ layout: default
     </div>
   </section>
 
-  <section id="get-started">
-    <div class="wrap">
-      <h2>Get started in 5 minutes</h2>
+  <section id="get-started" class="alt">
+    <div class="wrap center">
+      <h2>Get started in five minutes</h2>
       <p class="sub">You need an x86-64 Linux host with Docker, and Proxmox VE 8 or 9.</p>
-<pre><span class="c"># on your Docker host</span>
+<pre style="text-align:left"><span class="c"># on your Docker host</span>
 sudo mkdir -p /opt/vmstack &amp;&amp; cd /opt/vmstack
 sudo curl -fsSLO https://raw.githubusercontent.com/vmstack-io/vmstack/main/docker-compose.yml
 sudo curl -fsSL -o .env https://raw.githubusercontent.com/vmstack-io/vmstack/main/.env.example
 sudo nano .env          <span class="c"># set your URL, secret and admin email</span>
 sudo docker compose up -d</pre>
-      <p class="center"><a class="btn btn-primary" href="https://github.com/vmstack-io/vmstack#readme">Full installation guide on GitHub →</a></p>
+      <p class="center-btn"><a class="btn btn-primary" href="https://github.com/vmstack-io/vmstack#readme">Full installation guide on GitHub</a></p>
     </div>
   </section>
 
-
   {% if site.posts.size > 0 %}
-  <section id="news" class="alt">
+  <section id="news">
     <div class="wrap">
       <h2>News</h2>
       <p class="sub">Releases, how-tos and stories from the lab.</p>
@@ -113,15 +174,15 @@ sudo docker compose up -d</pre>
         </a>
         {% endfor %}
       </div>
-      <p class="center"><a class="btn btn-ghost" href="/blog/">All posts →</a></p>
+      <p class="center-btn"><a class="btn btn-ghost" href="/blog/">All posts</a></p>
     </div>
   </section>
   {% endif %}
 
   <section id="contact" class="contact">
-    <div class="wrap">
+    <div class="wrap center">
       <h2>Questions? Want a demo?</h2>
-      <p class="sub">We're happy to show VMStack running in a real classroom lab.</p>
+      <p class="sub">I'm happy to show VMStack running in a real classroom lab.</p>
       <a class="mail" href="mailto:hello@vmstack.io">hello@vmstack.io</a>
     </div>
   </section>

@@ -78,6 +78,21 @@ h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;font-
 .row li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:2px;background:var(--blue)}
 .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--blue);border:1px solid #BFD0FB;background:#EFF4FF;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 
+/* cluster diagram */
+.cluster{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:36px 28px;text-align:center}
+.cluster .portal{display:inline-block;background:var(--navy);color:#fff;font-weight:600;border-radius:8px;padding:12px 22px;font-size:16px}
+.cluster .lines{display:flex;justify-content:center;gap:22%;height:34px}
+.cluster .lines span{width:2px;background:#C9CBC3}
+.cluster .nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cluster .node{border:1px solid #C9CBC3;border-radius:8px;padding:16px 6px;background:var(--bg)}
+.cluster .node b{display:block;font-family:"IBM Plex Mono",monospace;font-size:15px}
+.cluster .node small{color:var(--muted);font-size:13px}
+.cluster .node.add{border-style:dashed;color:var(--blue)}
+.cluster .node.add small{color:var(--dim)}
+
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.diagram figcaption{color:var(--dim);font-size:13px;margin-top:10px}
+
 /* small list */
 .more{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}
 .more h4{font-size:16px;font-weight:600;margin-bottom:4px}
@@ -154,6 +169,9 @@ footer a:hover{color:var(--text)}
   .row.flip .text{order:0}
   .steps,.plans,.news{grid-template-columns:1fr}
   .who{grid-template-columns:1fr 1fr}
+  .cluster .nodes{grid-template-columns:1fr 1fr}
+  .cluster .lines{display:none}
+  .cluster .portal{margin-bottom:16px}
   .more{grid-template-columns:1fr 1fr}
   section{padding:64px 0}
   .hero{padding:48px 0 40px}

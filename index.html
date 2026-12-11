@@ -101,7 +101,32 @@ layout: default
     </div>
   </section>
 
-  <section class="alt">
+
+  <section id="scale" class="alt">
+    <div class="wrap">
+      <div class="row">
+        <div class="text">
+          <h3>Start with one mini PC. Grow to a cluster.</h3>
+          <p>Cloud-style self-service for your users, without the cloud bill: add a Proxmox node whenever your lab grows, and connect it to VMStack in a few clicks.</p>
+          <p><strong>Our own lab</strong> runs on three refurbished HP EliteDesk 805 G6 mini PCs:</p>
+          <ul>
+            <li>18 cores / 36 threads (AMD Ryzen 5 PRO 4650GE, 35 W each)</li>
+            <li>96 GB RAM in total</li>
+            <li>Hardware cost: about €1,000 (excl. VAT) for all three</li>
+            <li>Room for about 40 student VMs with 2 GB each</li>
+          </ul>
+          <p style="font-size:15px">Multiple nodes are available in VMStack Pro.</p>
+        </div>
+        <figure class="diagram">
+          <img src="/assets/img/network.svg" width="640" height="536" alt="Network diagram: users reach the VMStack portal over HTTPS, the portal drives three Proxmox nodes over the management network, and student VMs run in an isolated student VLAN behind a firewall, reachable through a jumpserver">
+          <figcaption>Example setup. The VLAN, firewall and jumpserver are part of your own network design; VMStack works with them.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap note-maker">
       <blockquote>“I built VMStack for my own cybersecurity classes: every student needs machines to break and fix, and I was tired of creating them by hand. My students use it every week.”</blockquote>
       <cite>— Yves Debeer, creator of VMStack</cite>

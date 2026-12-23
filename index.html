@@ -65,7 +65,7 @@ layout: default
             <li>Hardware cost: about €1,000 (excl. VAT) for all three</li>
             <li>Room for at least 40 student VMs with 2 GB each</li>
           </ul>
-          <p><strong>Start with one mini PC, grow to a cluster.</strong> Cloud-style self-service without the cloud bill: add a Proxmox node when your lab grows and connect it to VMStack in a few clicks. Multiple nodes are available in VMStack Pro.</p>
+          <p><strong>Start with one mini PC, grow to a cluster.</strong> Cloud-style self-service without the cloud bill: add a Proxmox node when your lab grows and connect it to VMStack in a few clicks. Multiple nodes are available in VMStack Pro and Unlimited.</p>
         </div>
         <figure class="diagram">
           <img src="/assets/img/network.svg" width="640" height="536" alt="Network diagram: users reach the VMStack portal over HTTPS, the portal drives three Proxmox nodes over the management network, and student VMs run in an isolated student VLAN behind a firewall, reachable through a jumpserver">
@@ -111,7 +111,7 @@ layout: default
           <ul>
             <li>Multi-factor authentication, also in Free</li>
             <li>Admins can enforce MFA for every user</li>
-            <li>Audit logging <span class="tag">Pro</span></li>
+            <li>Audit logging <span class="tag">Unlimited</span></li>
           </ul>
         </div>
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/img/screens/security.jpg" width="1180" height="740" alt="Security settings with administrator MFA and an option to enforce MFA for all users"></div>
@@ -132,7 +132,7 @@ layout: default
   <section id="pricing">
     <div class="wrap center">
       <h2>Pricing</h2>
-      <p class="sub">Start free. Upgrade when your lab grows.</p>
+      <p class="sub">Start free. Upgrade when your lab grows.<br>Free is available now. Pro and Unlimited launch in February 2027.</p>
       <div class="plans" style="text-align:left">
         <div class="plan">
           <h3>Free</h3>
@@ -151,16 +151,29 @@ layout: default
         </div>
         <div class="plan pro">
           <h3>Pro</h3>
-          <div class="price">Coming soon</div>
+          <div class="price">Coming February 2027</div>
           <p class="for">For schools, training centres and growing labs.</p>
           <ul>
-            <li>Multi-node Proxmox clusters</li>
-            <li>More than 3 users</li>
-            <li>Audit logging</li>
+            <li>Up to 3 Proxmox nodes</li>
+            <li>Up to 25 users</li>
             <li>Everything in Free</li>
-            <li>Annual license — pay online or by invoice</li>
+            <li>Email support</li>
+            <li>Annual license, pay online or by invoice</li>
           </ul>
-          <a class="btn btn-primary" href="mailto:hello@vmstack.io?subject=VMStack%20Pro%20quote">Request a quote</a>
+          <a class="btn btn-primary" href="mailto:hello@vmstack.io?subject=VMStack%20Pro">Keep me posted</a>
+        </div>
+        <div class="plan">
+          <h3>Unlimited</h3>
+          <div class="price">Coming February 2027</div>
+          <p class="for">For larger schools and multi-campus labs.</p>
+          <ul>
+            <li>Unlimited nodes and users</li>
+            <li>Audit logging</li>
+            <li>Everything in Pro</li>
+            <li>Priority email support</li>
+            <li>Annual license, by quote and invoice</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:hello@vmstack.io?subject=VMStack%20Unlimited%20quote">Request a quote</a>
         </div>
       </div>
       <p class="note">Schools can order with a purchase order and pay by invoice.</p>
@@ -175,6 +188,7 @@ layout: default
 sudo mkdir -p /opt/vmstack &amp;&amp; cd /opt/vmstack
 sudo curl -fsSLO https://raw.githubusercontent.com/vmstack-io/vmstack/main/docker-compose.yml
 sudo curl -fsSL -o .env https://raw.githubusercontent.com/vmstack-io/vmstack/main/.env.example
+sudo chmod 600 .env     <span class="c"># the file holds your secrets</span>
 sudo nano .env          <span class="c"># set your URL, secret and admin email</span>
 sudo docker compose up -d</pre>
       <p class="center-btn"><a class="btn btn-primary" href="https://github.com/vmstack-io/vmstack#readme">Full installation guide on GitHub</a></p>

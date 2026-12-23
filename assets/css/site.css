@@ -109,7 +109,7 @@ h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;font-
 .note-maker cite{display:block;margin-top:16px;padding-left:27px;font-style:normal;color:var(--muted);font-size:15px}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;margin:0 auto}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1120px;margin:0 auto}
 .plan{border:1px solid var(--line);border-radius:var(--radius);padding:32px;background:var(--card);display:flex;flex-direction:column}
 .plan.pro{border-color:var(--text)}
 .plan h3{font-size:20px;font-weight:600}
